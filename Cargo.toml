@@ -1,0 +1,22 @@
+[package]
+name = "reff"
+version = "0.1.0"
+edition = "2024"
+description = "Rename all files in a directory to date + zero-padded index + original extension"
+license = "MIT"
+readme = "README"
+repository = "https://github.com/w2moon/reff"
+keywords = ["rename", "files", "batch", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+chrono = "0.4"
+
+[profile.release]
+opt-level = "z"
+debug = false
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+incremental = false
